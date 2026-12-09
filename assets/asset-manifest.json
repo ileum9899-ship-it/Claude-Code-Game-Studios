@@ -1,0 +1,22 @@
+{
+  "_comment": "Assets for the baseball umpire game. `python3 tools/asset-pipeline/asset_mcp.py fetch assets/asset-manifest.json` downloads anything missing. Licences/credits: assets/CREDITS.md.",
+  "models": [
+    {"id": "689iUPvWl4y", "subdir": "models/props",   "name": "baseball",         "title": "Baseball",              "creator": "Poly by Google", "licence": "CC-BY 3.0", "tris": 192},
+    {"id": "l1zv4LaA4I",  "subdir": "models/props",   "name": "catcher_mitt",     "title": "Glove (closest match; no true catcher's mitt on Poly Pizza)", "creator": "Quaternius", "licence": "CC0 1.0", "tris": 456},
+    {"id": "8P3RzdaoYTP", "subdir": "models/stadium", "name": "ballpark",         "title": "Ballpark",              "creator": "Poly by Google", "licence": "CC-BY 3.0", "tris": 2224},
+    {"id": "45Ez39JSdz6", "subdir": "models/stadium", "name": "ballpark_alt",     "title": "Ballpark (lighter alt)", "creator": "Poly by Google", "licence": "CC-BY 3.0", "tris": 802},
+    {"id": "26j2bQ3zuUL", "subdir": "models/stadium", "name": "sports_stands",    "title": "Low Poly Sports Stands", "creator": "Cole Brenner",   "licence": "CC-BY 3.0", "tris": 1020}
+  ],
+  "sounds": [
+    {"id": 164499, "subdir": "audio/sfx/mitt", "name": "mitt_pop_01"},
+    {"id": 85542,  "subdir": "audio/sfx/mitt", "name": "mitt_pop_02"},
+    {"id": 816984, "subdir": "audio/sfx/mitt", "name": "mitt_pop_03"},
+    {"id": 223609, "subdir": "audio/sfx/bat",  "name": "bat_crack_01"},
+    {"id": 223608, "subdir": "audio/sfx/bat",  "name": "bat_crack_02"},
+    {"id": 223607, "subdir": "audio/sfx/bat",  "name": "bat_crack_03"},
+    {"id": 481781, "subdir": "audio/crowd",    "name": "crowd_cheer_strong"},
+    {"id": 481778, "subdir": "audio/crowd",    "name": "crowd_cheer_soft"},
+    {"id": 654085, "subdir": "audio/crowd",    "name": "crowd_ambience_loop"},
+    {"id": 214989, "subdir": "audio/crowd",    "name": "hit_and_crowd_cheer"}
+  ]
+}
