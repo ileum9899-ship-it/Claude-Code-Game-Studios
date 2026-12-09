@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Call It! — 야구 심판</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="pill" id="hud-play"></div>
+    <div class="pill title" id="hud-title"></div>
+    <div class="pill" id="hud-score"></div>
+  </div>
+
+  <div id="prompt" class="hidden">
+    <div id="prompt-text">판정하세요!</div>
+    <div id="timer"><div id="timer-fill"></div></div>
+  </div>
+
+  <div id="calls" class="hidden"></div>
+
+  <div id="result" class="hidden">
+    <div id="result-verdict"></div>
+    <div id="result-truth"></div>
+    <div id="result-evidence"></div>
+    <div id="result-points"></div>
+    <div class="hint">R 다시 보기 · Space 다음</div>
+    <div class="row">
+      <button id="btn-replay">다시 보기</button>
+      <button id="btn-next">다음 플레이 ▶</button>
+    </div>
+  </div>
+
+  <div id="title" class="panel">
+    <h1>Call It!</h1>
+    <p class="sub">당신은 오늘 경기의 심판입니다.</p>
+    <ul>
+      <li>볼/스트라이크 · 체크 스윙 · 홈 아웃/세이프</li>
+      <li>페어/파울 · 홈런/파울 · 수비방해/타격방해</li>
+    </ul>
+    <p class="keys">플레이가 끝나면 버튼 또는 숫자키 <b>1·2·3</b>으로 판정</p>
+    <button id="btn-start">경기 시작</button>
+  </div>
+
+  <div id="summary" class="panel hidden">
+    <h1 id="sum-grade"></h1>
+    <p id="sum-title" class="sub"></p>
+    <p id="sum-stats"></p>
+    <button id="btn-again">다시 하기</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

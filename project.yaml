@@ -25,3 +25,36 @@ framework:
 # here. `/settings --local <key>=<value>` writes there; `/settings <key>=<value>`
 # edits this file. See `.claude/docs/config-resolution.md` for the full
 # precedence order.
+
+# Written by /setup-engine (adapted: web engine, 2026-12-09). Three.js is not one
+# of the three framework-native engines, so no engine-specialist agents exist for
+# it: code routes to the generalist programmer agents below.
+engine:
+  name: "Three.js"
+  version: "r187 (three@0.187.0)"
+  language: "JavaScript (ES modules)"
+  rendering: "WebGLRenderer (WebGL 2)"
+  physics: "None (custom deterministic kinematics in src/game/logic)"
+
+specialists:
+  code: gameplay-programmer
+  shader: technical-artist
+  ui: ui-programmer
+
+naming:
+  classes: PascalCase
+  variables: camelCase
+  constants: UPPER_SNAKE_CASE
+  signals: "camelCase event names (e.g. callMade)"
+  files: kebab-case.js
+  scenes: "kebab-case.js scene modules under src/game/scene/"
+
+commands:
+  build: "npm run build"
+  test: "npm test"
+  run: "npm run dev"
+  smoke: "npm test && npm run build"
+
+platform:
+  targets: [Web]
+  input: [Keyboard/Mouse, Touch]

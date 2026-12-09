@@ -5,14 +5,16 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 ## Technology Stack
 
-- **Engine**: [CHOOSE: Godot 4 / Unity / Unreal Engine 5]
-- **Language**: [CHOOSE: GDScript / C# / C++ / Blueprint]
+- **Engine**: Three.js r187 (three@0.187.0), browser 3D (WebGL 2)
+- **Language**: JavaScript (ES modules)
 - **Version Control**: Git with trunk-based development
-- **Build System**: [SPECIFY after choosing engine]
-- **Asset Pipeline**: [SPECIFY after choosing engine]
+- **Build System**: Vite 8 (`npm run dev` / `npm run build`); tests: Vitest 5
+- **Asset Pipeline**: `assets/` served as Vite `publicDir`; models `.glb`, audio `.ogg`;
+  fetched via the `game-assets` MCP server (`tools/asset-pipeline/`)
 
-> **Note**: Engine-specialist agents exist for Godot, Unity, and Unreal with
-> dedicated sub-specialists. Use the set matching your engine.
+> **Note**: Three.js is a web engine with no dedicated specialist agents. Code goes
+> to `gameplay-programmer` / `ui-programmer`; the code root is `src/`, tests
+> `tests/unit/`. API notes: `docs/engine-reference/three.js/VERSION.md`.
 
 ## Project Structure
 
@@ -26,7 +28,7 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
      session. It defaults to Godot (the template's example engine); skills that
      need the pinned version read docs/engine-reference/<engine>/VERSION.md on
      demand regardless of this import. -->
-@docs/engine-reference/godot/VERSION.md
+@docs/engine-reference/three.js/VERSION.md
 
 
 ## Technical Preferences

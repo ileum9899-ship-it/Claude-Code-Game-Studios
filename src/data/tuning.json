@@ -1,0 +1,106 @@
+{
+  "_comment": "All gameplay values. Units: metres, seconds, degrees. Rationale: design/game-brief.md",
+  "session": {
+    "playsPerGame": 12,
+    "decisionSeconds": 3.0,
+    "typeWeights": {
+      "pitch": 4,
+      "checkSwing": 2,
+      "homePlay": 2,
+      "fairFoul": 2,
+      "homeRunFoul": 1,
+      "interference": 1
+    }
+  },
+  "scoring": {
+    "basePoints": 100,
+    "speedBonusMax": 50,
+    "closeCallBonus": 50,
+    "closeCallFraction": 0.35,
+    "streakStep": 0.1,
+    "streakMaxMultiplier": 2.0,
+    "grades": [
+      {
+        "min": 0.9,
+        "label": "S",
+        "title": "메이저리그 심판"
+      },
+      {
+        "min": 0.75,
+        "label": "A",
+        "title": "1군 심판"
+      },
+      {
+        "min": 0.55,
+        "label": "B",
+        "title": "퓨처스 심판"
+      },
+      {
+        "min": 0.0,
+        "label": "C",
+        "title": "사회인 야구 심판"
+      }
+    ]
+  },
+  "field": {
+    "ballRadius": 0.0373,
+    "plateWidth": 0.4318,
+    "plateDepth": 0.4318,
+    "baseDistance": 27.43,
+    "moundDistance": 18.44,
+    "fenceDistance": 100.0,
+    "fenceHeight": 3.0,
+    "foulLineHalfWidth": 0.038,
+    "foulPoleRadius": 0.2,
+    "foulPoleHeight": 22.0,
+    "batterBoxInnerX": 0.15,
+    "throwLaneHalfWidth": 0.35
+  },
+  "pitch": {
+    "releaseZ": 17.0,
+    "releaseY": 1.8,
+    "speedMin": 36.0,
+    "speedMax": 44.0,
+    "zoneBottomMin": 0.45,
+    "zoneBottomMax": 0.55,
+    "zoneTopMin": 1.0,
+    "zoneTopMax": 1.12,
+    "edgeMargin": 0.08,
+    "arc": 0.45
+  },
+  "checkSwing": {
+    "_comment": "Bat angle: 0 = held back over the shoulder, 90 = square across the plate. Offer = barrel past thresholdDeg (front of the plate).",
+    "thresholdDeg": 70,
+    "angleMarginDeg": 25
+  },
+  "homePlay": {
+    "runSpeed": 8.2,
+    "timingMarginMin": 0.02,
+    "timingMarginMax": 0.16,
+    "missedTagChance": 0.15,
+    "slowMo": 0.45
+  },
+  "fairFoul": {
+    "landingDistMin": 32,
+    "landingDistMax": 70,
+    "groundBallChance": 0.35,
+    "lineMargin": 0.35
+  },
+  "homeRunFoul": {
+    "poleMargin": 1.2,
+    "clearHeightMin": 2.0,
+    "clearHeightMax": 9.0,
+    "landingHeight": 7.0
+  },
+  "interference": {
+    "catcherChance": 0.5,
+    "mittMarginMax": 0.06,
+    "batterStepMargin": 0.25
+  },
+  "presentation": {
+    "replaySlowMo": 0.35,
+    "replayLeadSeconds": 2.4,
+    "slowMoWindowSeconds": 1.2,
+    "ambienceVolume": 0.35
+  }
+}
