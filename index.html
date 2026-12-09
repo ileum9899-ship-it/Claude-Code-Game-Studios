@@ -3,54 +3,117 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
   <title>Call It! — 야구 심판</title>
-  <link rel="stylesheet" href="/src/style.css" />
+  <meta name="claude:search" content="A 3D night-game baseball umpire game: watch each play from the umpire's spot and call it within three seconds — ball or strike, check swing, out or safe at home, fair or foul, home run or foul, and interference. Broadcast-style scorebug, call banner, slow-motion evidence replays, cheering crowd and real ballpark sounds. Works on desktop and on phones in landscape or portrait.">
 </head>
 <body>
-  <canvas id="view"></canvas>
+  <canvas id="view" aria-label="야구장 3D 화면"></canvas>
 
-  <div id="hud" class="hidden">
-    <div class="pill" id="hud-play"></div>
-    <div class="pill title" id="hud-title"></div>
-    <div class="pill" id="hud-score"></div>
+  <!-- Broadcast scorebug -->
+  <div id="hud" class="hidden" aria-live="polite">
+    <div id="bug">
+      <div class="bug-brand">CALL IT!</div>
+      <div class="bug-cell"><span class="lbl">PLAY</span><span id="hud-play">1/12</span></div>
+      <div class="bug-cell score"><span class="lbl">SCORE</span><span id="hud-score">0</span></div>
+      <div class="bug-cell streak" id="hud-streak-cell"><span class="lbl">STREAK</span><span id="hud-streak">0</span></div>
+    </div>
+    <div id="dots" aria-label="판정 기록"></div>
   </div>
+  <button id="btn-settings-ingame" class="icon-btn hidden" aria-label="설정">⚙</button>
+
+  <div id="chip" class="hidden"><span id="chip-text"></span></div>
+  <div id="replay-tag" class="hidden"><span class="rec"></span>REPLAY · 증거 화면</div>
 
   <div id="prompt" class="hidden">
-    <div id="prompt-text">판정하세요!</div>
-    <div id="timer"><div id="timer-fill"></div></div>
+    <svg id="dial" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="27" class="track" />
+      <circle cx="32" cy="32" r="27" class="fill" id="dial-fill" />
+    </svg>
+    <div id="dial-num">3</div>
+    <div id="prompt-text">판정!</div>
   </div>
 
   <div id="calls" class="hidden"></div>
 
+  <div id="banner" class="hidden"><div id="banner-text"></div></div>
+
   <div id="result" class="hidden">
-    <div id="result-verdict"></div>
+    <div id="result-head"><span id="result-icon"></span><span id="result-verdict"></span></div>
     <div id="result-truth"></div>
     <div id="result-evidence"></div>
     <div id="result-points"></div>
-    <div class="hint">R 다시 보기 · Space 다음</div>
     <div class="row">
-      <button id="btn-replay">다시 보기</button>
-      <button id="btn-next">다음 플레이 ▶</button>
+      <button id="btn-replay" class="ghost"><span class="key">R</span>다시 보기</button>
+      <button id="btn-next"><span class="key">Space</span>다음 플레이 ▶</button>
     </div>
   </div>
 
-  <div id="title" class="panel">
-    <h1>Call It!</h1>
-    <p class="sub">당신은 오늘 경기의 심판입니다.</p>
-    <ul>
-      <li>볼/스트라이크 · 체크 스윙 · 홈 아웃/세이프</li>
-      <li>페어/파울 · 홈런/파울 · 수비방해/타격방해</li>
-    </ul>
-    <p class="keys">플레이가 끝나면 버튼 또는 숫자키 <b>1·2·3</b>으로 판정</p>
-    <button id="btn-start">경기 시작</button>
+  <div id="title" class="screen">
+    <div class="logo"><span class="logo-a">CALL</span><span class="logo-b">IT!</span></div>
+    <p class="sub">오늘 밤, 승부는 당신의 판정에 달렸다</p>
+    <div class="tags">
+      <span>볼 / 스트라이크</span><span>체크 스윙</span><span>홈 아웃 / 세이프</span>
+      <span>페어 / 파울</span><span>홈런 / 파울</span><span>수비 · 타격 방해</span>
+    </div>
+    <div id="best" class="best"></div>
+    <div class="menu">
+      <button id="btn-start" class="big">경기 시작</button>
+      <button id="btn-settings" class="ghost">설정</button>
+    </div>
+    <p class="keys">판정: 버튼 또는 숫자키 <b>1</b>·<b>2</b>·<b>3</b></p>
   </div>
 
-  <div id="summary" class="panel hidden">
-    <h1 id="sum-grade"></h1>
-    <p id="sum-title" class="sub"></p>
-    <p id="sum-stats"></p>
-    <button id="btn-again">다시 하기</button>
+  <div id="teach" class="card-screen hidden" role="dialog" aria-modal="true" aria-labelledby="teach-title">
+    <div class="card">
+      <div class="card-kicker">처음 보는 판정</div>
+      <h2 id="teach-title"></h2>
+      <p id="teach-body"></p>
+      <button id="btn-teach">알겠어요</button>
+    </div>
   </div>
+
+  <div id="summary" class="screen hidden">
+    <div class="kicker">경기 종료</div>
+    <div id="sum-grade"></div>
+    <div id="sum-stars" aria-hidden="true"></div>
+    <p id="sum-title" class="sub"></p>
+    <div id="sum-stats"></div>
+    <div id="sum-record" class="hidden">NEW RECORD!</div>
+    <div class="menu">
+      <button id="btn-again" class="big">다시 하기</button>
+      <button id="btn-home" class="ghost">타이틀로</button>
+    </div>
+  </div>
+
+  <div id="settings" class="card-screen hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="card">
+      <h2 id="settings-title">설정</h2>
+      <label>효과음 <input type="range" min="0" max="1" step="0.05" data-key="sfx" /></label>
+      <label>음악 <input type="range" min="0" max="1" step="0.05" data-key="music" /></label>
+      <label>관중 · 구장 소리 <input type="range" min="0" max="1" step="0.05" data-key="ambience" /></label>
+      <label>화면 흔들림 <input type="range" min="0" max="1" step="0.05" data-key="shake" /></label>
+      <label class="check"><input type="checkbox" data-key="reducedMotion" /> 움직임 줄이기</label>
+      <label>그래픽 품질
+        <select data-key="quality">
+          <option value="auto">자동</option><option value="high">높음</option><option value="low">낮음 (휴대폰)</option>
+        </select>
+      </label>
+      <p class="note" id="settings-note"></p>
+      <button id="btn-settings-close">닫기</button>
+    </div>
+  </div>
+
+  <div id="error" class="card-screen hidden" role="alertdialog">
+    <div class="card">
+      <h2>문제가 생겼어요</h2>
+      <p>게임을 계속할 수 없는 오류가 발생했습니다. 새로고침하면 다시 시작합니다.</p>
+      <pre id="error-text"></pre>
+      <button onclick="location.reload()">새로고침</button>
+    </div>
+  </div>
+
+  <div id="loading"><div class="spinner"></div></div>
 
   <script type="module" src="/src/main.js"></script>
 </body>
